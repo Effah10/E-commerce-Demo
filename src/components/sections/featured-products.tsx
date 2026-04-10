@@ -19,13 +19,34 @@ export function FeaturedProducts() {
           />
           <Link
             href="/shop"
-            className="shrink-0 rounded-xl bg-gradient-to-r from-brand-green to-brand-green-dark px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-green/25 ring-1 ring-white/20 transition hover:from-brand-green-dark hover:to-brand-green hover:shadow-brand-green/35"
+            className="hidden shrink-0 rounded-xl bg-gradient-to-r from-brand-green to-brand-green-dark px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-green/25 ring-1 ring-white/20 transition hover:from-brand-green-dark hover:to-brand-green hover:shadow-brand-green/35 lg:inline-flex"
           >
             Browse all items
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile / &lt;lg: two products + Visit Shop (desktop unchanged) */}
+        <div className="mt-12 lg:hidden">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            {picks.slice(0, 2).map((p, index) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                variant="shop"
+                priority={index < 2}
+              />
+            ))}
+          </div>
+          <Link
+            href="/shop"
+            className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-gradient-to-r from-brand-green to-brand-green-dark px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-green/25 ring-1 ring-white/20 transition hover:from-brand-green-dark hover:to-brand-green hover:shadow-brand-green/35"
+          >
+            Visit Shop
+          </Link>
+        </div>
+
+        {/* lg+: four products — same as before */}
+        <div className="mt-12 hidden gap-6 lg:grid lg:grid-cols-4">
           {picks.map((p, index) => (
             <ProductCard
               key={p.id}
