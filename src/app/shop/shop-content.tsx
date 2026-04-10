@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Headphones,
   Package,
@@ -12,7 +12,7 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import {
   categoryLabels,
@@ -72,16 +72,23 @@ function matchesSearch(
 }
 
 export function ShopContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const [cat, setCat] = useState<ServiceCategory | typeof allKey>(allKey);
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
+  /** Category filter is driven by `?category=` so hero links and shop pills stay in sync. */
+  const cat = useMemo((): ServiceCategory | typeof allKey => {
     const fromUrl = searchParams.get("category");
-    if (fromUrl && isServiceCategory(fromUrl)) {
-      setCat(fromUrl);
-    }
+    return fromUrl && isServiceCategory(fromUrl) ? fromUrl : allKey;
   }, [searchParams]);
+
+  function setCategory(next: ServiceCategory | typeof allKey) {
+    if (next === allKey) {
+      router.replace("/shop", { scroll: false });
+    } else {
+      router.replace(`/shop?category=${next}`, { scroll: false });
+    }
+  }
 
   const byCategory = useMemo(() => {
     if (cat === allKey) return products;
@@ -100,7 +107,7 @@ export function ShopContent() {
   ][];
 
   return (
-    <div className="min-h-screen bg-neutral-mesh">
+    <div className="bg-neutral-mesh pb-2">
       {/* Hero — neutral shell, brand accents on CTAs only */}
       <section className="border-b border-neutral-200/90">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -252,7 +259,7 @@ export function ShopContent() {
           <div className="mt-5 flex flex-wrap gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm">
             <button
               type="button"
-              onClick={() => setCat(allKey)}
+              onClick={() => setCategory(allKey)}
               className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
                 cat === allKey
                   ? "bg-brand-green text-white shadow-sm"
@@ -265,7 +272,7 @@ export function ShopContent() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setCat(key)}
+                onClick={() => setCategory(key)}
                 className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
                   cat === key
                     ? "bg-brand-green text-white shadow-sm"
@@ -300,7 +307,7 @@ export function ShopContent() {
                   type="button"
                   onClick={() => {
                     setQuery("");
-                    setCat(allKey);
+                    setCategory(allKey);
                   }}
                   className="font-semibold text-brand-blue underline-offset-2 hover:underline"
                 >

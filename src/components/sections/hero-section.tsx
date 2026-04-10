@@ -92,30 +92,39 @@ export function HeroSection() {
                 for your space.
               </p>
               <div className="mt-5 grid grid-cols-3 gap-3">
-                <div className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md">
+                <Link
+                  href="/shop?category=cctv"
+                  className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green">
-                    <Camera className="h-5 w-5" />
+                    <Camera className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="mt-2 text-center text-[11px] font-medium text-neutral-700">
                     CCTV
                   </span>
-                </div>
-                <div className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md">
+                </Link>
+                <Link
+                  href="/shop?category=ac"
+                  className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
-                    <Wind className="h-5 w-5" />
+                    <Wind className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="mt-2 text-center text-[11px] font-medium text-neutral-700">
                     AC
                   </span>
-                </div>
-                <div className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md">
+                </Link>
+                <Link
+                  href="/shop?category=electric"
+                  className="flex flex-col items-center rounded-2xl border border-brand-green/15 bg-white/80 py-3 shadow-sm transition hover:border-brand-blue/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-dark">
-                    <Zap className="h-5 w-5" />
+                    <Zap className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="mt-2 text-center text-[11px] font-medium text-neutral-700">
                     Electric
                   </span>
-                </div>
+                </Link>
               </div>
             </div>
 
