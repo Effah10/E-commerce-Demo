@@ -284,7 +284,7 @@ export function ShopContent() {
             ))}
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
             {filtered.map((p, index) => (
               <ProductCard
                 key={p.id}
