@@ -36,6 +36,13 @@ export function HeroSection() {
               />
             </div>
 
+            <p
+              className="text-sm text-emerald-200/90"
+              suppressHydrationWarning
+            >
+              {`Office: ${SITE.address}, ${SITE.city} · GPS ${SITE.gps}`}
+            </p>
+
             <HeroHeadlineRotator />
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -53,9 +60,6 @@ export function HeroSection() {
                 Request a quote
               </Link>
             </div>
-            <p className="text-sm text-emerald-200/90">
-              Office: {SITE.address}, {SITE.city} · GPS {SITE.gps}
-            </p>
           </div>
         </div>
 
